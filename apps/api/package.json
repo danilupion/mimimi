@@ -1,0 +1,40 @@
+{
+  "name": "@mimimi/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fastify backend for the Mimimi experience",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "build:check": "tsc --noEmit",
+    "start": "node dist/server.js",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fastify/cors": "10.0.1",
+    "@mimimi/core": "workspace:*",
+    "@mimimi/types": "workspace:*",
+    "better-sqlite3": "11.8.1",
+    "dotenv": "16.4.7",
+    "fastify": "5.1.0",
+    "nanoid": "5.1.6",
+    "say": "0.16.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@slango.configs/eslint": "1.1.27",
+    "@slango.configs/typescript": "1.0.7",
+    "@slango.configs/vitest": "1.0.43",
+    "@types/node": "24.10.0",
+    "@vitest/coverage-v8": "4.0.8",
+    "@vitest/ui": "4.0.8",
+    "eslint": "9.39.1",
+    "tsx": "4.19.2",
+    "typescript": "5.9.3",
+    "vitest": "4.0.8"
+  }
+}

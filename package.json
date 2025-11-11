@@ -1,0 +1,47 @@
+{
+  "name": "mimimi",
+  "private": true,
+  "author": {
+    "name": "Dani Lupión",
+    "email": "danilupion@gmail.com"
+  },
+  "description": "Next generation Mimimi monorepo",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "clean:node-modules": "clean-node-modules",
+    "clean:cache": "clean-cache-artifacts",
+    "clean:build": "clean-build-artifacts",
+    "clean": "clean-build-artifacts && clean-cache-artifacts && clean-node-modules",
+    "clean+install": "pnpm clean && pnpm install",
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "build:check": "turbo build:check",
+    "lint": "eslint . --max-warnings 0 && turbo lint",
+    "lint:fix": "eslint . --fix --max-warnings 0 && turbo lint:fix",
+    "test": "turbo test",
+    "test:serial": "turbo test --concurrency=1",
+    "format": "prettier --ignore-unknown --write .",
+    "check": "turbo check",
+    "prepare": "[ \"$PACKAGED\" = true ] && echo 'Skipping prepare for packaged production dependencies install' || husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "2.29.7",
+    "@slango.configs/eslint": "1.1.27",
+    "@slango.configs/lint-staged": "1.1.12",
+    "@slango.configs/prettier": "1.0.6",
+    "@slango.configs/typescript": "1.0.7",
+    "@slango.configs/scripts": "1.1.0",
+    "eslint": "9.39.1",
+    "husky": "9.1.7",
+    "lint-staged": "16.2.6",
+    "prettier": "3.6.2",
+    "turbo": "2.6.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": "^24.11.0",
+    "pnpm": "^10.20.0"
+  },
+  "packageManager": "pnpm@10.20.0"
+}

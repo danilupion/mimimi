@@ -1,0 +1,14 @@
+.idea
+node_modules
+.pnp.*
+dist
+build
+coverage
+.DS_Store
+.env*
+.turbo
+.idea
+.vscode
+*.log
+apps/api/storage
+apps/api/.fastify-log

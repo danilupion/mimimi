@@ -1,0 +1,32 @@
+{
+  "name": "@mimimi/core",
+  "version": "0.0.0",
+  "description": "Shared text and language utilities for Mimimi",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "build:check": "tsc --noEmit",
+    "build:watch": "tsc -p tsconfig.build.json --watch",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "devDependencies": {
+    "@slango.configs/eslint": "1.1.27",
+    "@slango.configs/typescript": "1.0.7",
+    "@slango.configs/vitest": "1.0.43",
+    "@vitest/coverage-v8": "4.0.8",
+    "@vitest/ui": "4.0.8",
+    "eslint": "9.39.1",
+    "typescript": "5.9.3",
+    "vitest": "4.0.8"
+  }
+}

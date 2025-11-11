@@ -1,0 +1,28 @@
+{
+  "name": "@mimimi/types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared DTOs for Mimimi API",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "build:check": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0"
+  },
+  "dependencies": {
+    "@mimimi/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@slango.configs/eslint": "1.1.27",
+    "@slango.configs/typescript": "1.0.7",
+    "eslint": "9.39.1",
+    "typescript": "5.9.3"
+  }
+}
