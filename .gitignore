@@ -1,0 +1,39 @@
+# IDEs and editors
+.idea
+.vscode
+*.sw?
+
+# Logs
+*.log
+
+# Build outputs
+dist/
+tsconfig.tsbuildinfo
+tsconfig.*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Tests
+coverage
+playwright-report/
+test-results/
+
+# Env files
+.env
+.env.*
+!.env.example
+*.local
+
+
+# Built by `helm dependency build` / `helm package`
+helm-charts/*/charts/
+*.tgz
+
+# Misc
+.DS_Store
+.turbo
+tmp
+
+# Local data: the voices and the audio
+.data/

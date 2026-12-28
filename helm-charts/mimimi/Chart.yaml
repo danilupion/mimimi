@@ -1,0 +1,13 @@
+apiVersion: v2
+name: mimimi
+description: Umbrella chart for mimimi, deployed by Argo CD from main
+type: application
+version: 0.1.0
+appVersion: '0.0.0'
+dependencies:
+  - name: mimimi-migrations
+    version: 0.1.0
+    repository: file://../../db/helm-chart
+  - name: mimimi-server
+    version: 0.1.0
+    repository: file://../../apps/server/helm-chart

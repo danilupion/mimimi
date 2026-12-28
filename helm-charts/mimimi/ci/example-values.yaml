@@ -1,0 +1,18 @@
+# Rendered in CI (helm lint/template) to exercise every template. Fictional hosts, placeholder secret names.
+mimimi-migrations:
+  image: { repository: registry.example/mimimi/migrations, tag: 0.2.0.abc1234 }
+  databaseUrlSecret: { name: mimimi-owner-db }
+mimimi-server:
+  image: { repository: registry.example/mimimi/server, tag: 0.2.0.abc1234 }
+  appDatabaseUrlSecret: { name: mimimi-app-db }
+  publicOrigin: https://mimimi.example.test
+  route:
+    enabled: true
+    parentRefs: [{ name: example-gateway, namespace: example-gateways }]
+    hostnames: [mimimi.example.test]
+  networkPolicy:
+    enabled: true
+    gateways:
+      - namespace: example-gateways
+        podLabels: { gateway.envoyproxy.io/owning-gateway-name: example-gateway }
+    database: { namespace: example-postgres }

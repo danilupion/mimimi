@@ -1,0 +1,1 @@
+mimimi {{ .Chart.Version }}: migrations {{ index .Values "mimimi-migrations" "image" "tag" }}, server {{ index .Values "mimimi-server" "image" "tag" }}.

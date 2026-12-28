@@ -1,0 +1,449 @@
+:root {
+  --yellow: #ffd43b;
+  --pale: #fff3bf;
+  --ink: #1d1503;
+  --red: #d6003c;
+  --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--yellow);
+  color: var(--ink);
+  font: 1.0625rem/1.45 var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+header,
+main {
+  width: 100%;
+  max-width: 70.5rem;
+  margin: 0 auto;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The letter this is all about. */
+i {
+  font-style: normal;
+  color: var(--red);
+}
+
+header {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header button {
+  margin-right: -0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+header a {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  flex: 1;
+  padding-top: 1rem;
+}
+
+/* The words, and a face: over them on a phone, beside them when there's room. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.mimimi {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.mimimi[data-size='l'] {
+  font-size: clamp(2.5rem, 11vw, 4.75rem);
+}
+.mimimi[data-size='m'] {
+  font-size: clamp(1.875rem, 7.5vw, 3.25rem);
+}
+.mimimi[data-size='s'] {
+  font-size: clamp(1.375rem, 5.25vw, 2.125rem);
+}
+/* Moved with `top`, not a transform: an inline box keeps its word in one piece. */
+.mimimi i {
+  position: relative;
+  top: 0;
+  transition: top 0.18s ease-out;
+}
+.mimimi i.jumping {
+  top: -0.22em;
+  transition-duration: 0.05s;
+}
+
+.said {
+  position: relative;
+}
+.said label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.said textarea {
+  display: block;
+  width: 100%;
+  /* Room for the letters left, under the text. */
+  padding: 1rem 1.125rem 2rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  resize: none;
+  field-sizing: content;
+  min-height: 5rem;
+}
+.said textarea::placeholder {
+  color: #75694a;
+  opacity: 1;
+}
+.left {
+  position: absolute;
+  right: 1.125rem;
+  bottom: 0.5rem;
+  padding-left: 0.5rem;
+  background: #fff;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.left.over {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+.choice span {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  background: var(--pale);
+  cursor: pointer;
+}
+.choice input:checked + span {
+  background: var(--ink);
+  color: #fff;
+}
+.choice input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary:hover {
+  background: #b80034;
+}
+.primary:disabled,
+.primary[aria-busy='true'] {
+  background: #8a5160;
+  cursor: default;
+}
+.primary svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.error {
+  margin: 0;
+  font-weight: 600;
+}
+.error:empty {
+  display: none;
+}
+
+.face {
+  --tallest: 22rem;
+  order: -1;
+  width: min(100%, var(--tallest) * var(--ratio));
+  height: auto;
+  border-radius: 1rem;
+  background: var(--pale);
+}
+.home .face {
+  --tallest: 9rem;
+}
+
+/* One line, whatever the phrase: nothing under it moves when it changes. */
+.example {
+  container-type: inline-size;
+}
+.example .mimimi[data-size] {
+  font-size: min(4.25rem, 12.2cqi);
+  white-space: nowrap;
+}
+
+.classics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.classics h2 {
+  width: 100%;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+.classics button {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+.classics button:hover {
+  background: var(--pale);
+}
+
+.choir {
+  --unit: 0.7rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(var(--unit) * 0.6);
+  height: calc(var(--unit) * 12.5);
+  margin-top: 1.5rem;
+  overflow-x: clip;
+  pointer-events: none;
+}
+.singer {
+  flex: none;
+  width: calc(var(--unit) * 3.4);
+  height: calc(var(--unit) * var(--height));
+  overflow: visible;
+}
+.singer .red {
+  fill: var(--red);
+}
+.singer .white {
+  fill: #fff;
+}
+.singer .ink {
+  fill: var(--ink);
+}
+.singer .tongue {
+  fill: #ff9db5;
+}
+.singer .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.singer .head {
+  animation: mock 5s var(--delay) infinite ease-in-out;
+}
+.singer.up {
+  animation: hop 0.28s ease-out;
+}
+.singing,
+.aloud .shut {
+  display: none;
+}
+.aloud .singing {
+  display: inline;
+}
+@keyframes mock {
+  0%,
+  84%,
+  100% {
+    transform: none;
+  }
+  88% {
+    transform: translateY(-5px) rotate(-9deg);
+  }
+  94% {
+    transform: translateY(-5px) rotate(9deg);
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(calc(var(--unit) * -1.2));
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.actions > * {
+  padding: 0.625rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pale);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.actions > :hover,
+.choice span:hover {
+  background: #fff;
+}
+.choice input:checked + span:hover {
+  background: var(--ink);
+}
+.listen details p {
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+}
+.listen summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.another {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+.status {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (width >= 40rem) {
+  .choices {
+    gap: 1rem 2rem;
+  }
+  .said textarea {
+    min-height: 6.5rem;
+  }
+  .choir {
+    --unit: 1rem;
+  }
+  .primary {
+    width: auto;
+    align-self: flex-start;
+    min-width: 16rem;
+  }
+}
+
+@media (width >= 60rem) {
+  main {
+    padding-top: 1.5rem;
+  }
+  .page {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 3rem;
+    align-items: start;
+  }
+  .page .face {
+    --tallest: 28rem;
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .singer .head,
+  .singer.up {
+    animation: none;
+  }
+  .mimimi i,
+  .mimimi i.jumping {
+    top: 0;
+    transition: none;
+  }
+}

@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "mimimi-server.fullname" . }}
+  labels:
+    {{- include "mimimi-server.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  # A new pod is ready before the old one goes, so a rollout doesn't interrupt anyone. Both can have the audio volume
+  # (ReadWriteOnce is per node), and files are only ever added to it, whole.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      {{- include "mimimi-server.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "mimimi-server.selectorLabels" . | nindent 8 }}
+    spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: server
+          image: "{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.port }}
+              protocol: TCP
+          env:
+            - name: HOST
+              value: '0.0.0.0'
+            - name: PORT
+              value: {{ .Values.service.port | quote }}
+            - name: LOG_LEVEL
+              value: {{ .Values.logLevel | quote }}
+            - name: APP_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "appDatabaseUrlSecret.name is required" .Values.appDatabaseUrlSecret.name }}
+                  key: {{ .Values.appDatabaseUrlSecret.key }}
+            - name: PUBLIC_ORIGIN
+              value: {{ required "publicOrigin is required" .Values.publicOrigin | quote }}
+            - name: SPEECH_THREADS
+              value: {{ .Values.speechThreads | quote }}
+            # Behind the gateway: rate limits count the address it adds to X-Forwarded-For (memory only).
+            - name: TRUST_PROXY
+              value: 'true'
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              # Keep serving while the endpoint removal reaches the gateway; SIGTERM arrives after the sleep.
+              exec:
+                command: ['sleep', '8']
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: audio
+              mountPath: /data/audio
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: audio
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "mimimi-server.fullname" . }}-audio
+          {{- else }}
+          emptyDir: {}
+          {{- end }}

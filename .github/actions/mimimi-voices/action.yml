@@ -1,0 +1,18 @@
+name: mimimi's voices
+description: The models of the voices enabled in apps/server/voices.json, in .data/voices, where the tests look for them
+runs:
+  using: composite
+  steps:
+    - name: Cache the voices
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .data/voices
+        key: voices-${{ hashFiles('apps/server/voices.json') }}
+        restore-keys: voices-
+        # The same files on every platform.
+        enableCrossOsArchive: true
+
+    # Downloads what the cache lacks, and checks everything against its checksum.
+    - name: Fetch the voices
+      shell: bash
+      run: pnpm voices:fetch

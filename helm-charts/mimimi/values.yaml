@@ -1,0 +1,10 @@
+# Image tags are written by the release workflow (.github/workflows/release.yml). Everything environment-specific
+# (hostname, gateway, registry, secrets) lives in the gitops values, not here.
+mimimi-migrations:
+  nameOverride: migrations
+  image:
+    tag: ''
+mimimi-server:
+  nameOverride: server
+  image:
+    tag: ''

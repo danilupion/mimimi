@@ -1,0 +1,9 @@
+dependencies:
+- name: mimimi-migrations
+  repository: file://../../db/helm-chart
+  version: 0.1.0
+- name: mimimi-server
+  repository: file://../../apps/server/helm-chart
+  version: 0.1.0
+digest: sha256:76c0d0b94b0db570e005f545bb49086e01a10c32cd8d69ebac521cf446432043
+generated: "2026-12-28T18:11:30.092209+01:00"

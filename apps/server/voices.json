@@ -1,0 +1,87 @@
+{
+  "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6",
+  "voices": [
+    {
+      "id": "sharvard-m",
+      "name": "Paco",
+      "language": "es",
+      "model": "es_ES-sharvard-medium",
+      "speaker": 0,
+      "longI": "never",
+      "enabled": true
+    },
+    {
+      "id": "sharvard-f",
+      "name": "Lola",
+      "language": "es",
+      "model": "es_ES-sharvard-medium",
+      "speaker": 1,
+      "longI": "never",
+      "enabled": true
+    },
+    {
+      "id": "davefx",
+      "name": "Dave",
+      "language": "es",
+      "model": "es_ES-davefx-medium",
+      "longI": "never",
+      "enabled": false
+    },
+    {
+      "id": "hfc-f",
+      "name": "Karen",
+      "language": "en",
+      "model": "en_US-hfc_female-medium",
+      "longI": "never",
+      "enabled": true
+    },
+    {
+      "id": "hfc-m",
+      "name": "Kevin",
+      "language": "en",
+      "model": "en_US-hfc_male-medium",
+      "longI": "stressed",
+      "enabled": true
+    },
+    {
+      "id": "ljspeech",
+      "name": "Linda",
+      "language": "en",
+      "model": "en_US-ljspeech-high",
+      "longI": "stressed",
+      "enabled": false
+    }
+  ],
+  "models": {
+    "es_ES-sharvard-medium": {
+      "path": "es/es_ES/sharvard/medium",
+      "credit": "Sharvard corpus, CC BY 3.0",
+      "sha256": "234dc4cf0fdb53ccb76b9b2c4d7ef1330364762674c1b78c1b62d8608c528a54",
+      "configSha256": "c3d92a576c2fb5ac5120c9feeb6dd09e6577a564e20c75b91981ee1ceb441a90"
+    },
+    "es_ES-davefx-medium": {
+      "path": "es/es_ES/davefx/medium",
+      "credit": "davefx, CC0",
+      "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+      "configSha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256"
+    },
+    "en_US-hfc_female-medium": {
+      "path": "en/en_US/hfc_female/medium",
+      "credit": "Hi-Fi-CAPTAIN corpus, CC BY-NC-SA 4.0 (non-commercial)",
+      "sha256": "5b3d6e36a33a1eb0e50b54900c229127e3059400885eb5e8f128ff04b31cd73c",
+      "configSha256": "8c7ed7408e7a37602ad6aff4785f44ecb69616b0153ec6a23e920713eba51fac"
+    },
+    "en_US-hfc_male-medium": {
+      "path": "en/en_US/hfc_male/medium",
+      "credit": "Hi-Fi-CAPTAIN corpus, CC BY-NC-SA 4.0 (non-commercial)",
+      "sha256": "e5c439ef26fa3a230a307f5dd96521ccfb9de16ea3796016920e6c7a624ef542",
+      "configSha256": "1212ae4c83758e9479a63f71b6e408827990f643e0febcc11d408c664c66ffad"
+    },
+    "en_US-ljspeech-high": {
+      "path": "en/en_US/ljspeech/high",
+      "credit": "LJ Speech, public domain",
+      "sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+      "configSha256": "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14"
+    }
+  }
+}
