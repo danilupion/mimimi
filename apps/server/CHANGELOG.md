@@ -1,5 +1,17 @@
 # @mimimi/server
 
+## 0.2.0
+
+### Minor Changes
+
+- 9d62097: The home page's GIF has a frame that's always the same, whatever its shape, and there are sixteen classics instead of
+  four, each with who says it: four at a time, others each visit
+
+### Patch Changes
+
+- Updated dependencies [9d62097]
+  - @mimimi/web@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
