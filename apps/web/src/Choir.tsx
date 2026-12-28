@@ -33,41 +33,53 @@ const Mouth = ({ kind }: { kind: number }) => {
   }
 };
 
-const Singer = ({ index, up }: { index: number; up: boolean }) => {
+/** An i's dot, with a face. */
+const Head = ({ index }: { index: number }) => {
   const [x, y] = LOOKS[index % LOOKS.length] ?? [0, 0];
   return (
-    <svg
-      class={up ? 'singer up' : 'singer'}
-      style={{
-        '--height': HEIGHTS[index % HEIGHTS.length],
-        // So that they don't all move at once.
-        '--delay': `${-((index * 1.37) % 5)}s`,
-      }}
-      viewBox="-32 -30 64 230"
-      preserveAspectRatio="xMidYMin slice"
-    >
-      <rect class="red" x="-24" y="33" width="48" height="240" />
-      <g class="head">
-        <ellipse class="red" rx="29" ry="23" />
-        {[-9, 9].map((eye) => (
-          <g key={eye}>
-            <circle class="white" cx={eye} cy="-4" r="6.5" />
-            <circle class="ink" cx={eye + x} cy={y - 4} r="3" />
-          </g>
-        ))}
-        {index % 3 === 1 && <path class="line" d="M-15 -9h12M3 -9h12" />}
-        <g class="shut">
-          <Mouth kind={index % 4} />
+    <g class="head">
+      <ellipse class="red" rx="29" ry="23" />
+      {[-9, 9].map((eye) => (
+        <g key={eye}>
+          <circle class="white" cx={eye} cy="-4" r="6.5" />
+          <circle class="ink" cx={eye + x} cy={y - 4} r="3" />
         </g>
-        {/* The mouth that says i: wide, all teeth. */}
-        <g class="singing">
-          <rect class="ink" x="-13" y="4" width="26" height="11" rx="5.5" />
-          <rect class="white" x="-10" y="6" width="20" height="4" rx="2" />
-        </g>
+      ))}
+      {index % 3 === 1 && <path class="line" d="M-15 -9h12M3 -9h12" />}
+      <g class="shut">
+        <Mouth kind={index % 4} />
       </g>
-    </svg>
+      {/* The mouth that says i: wide, all teeth. */}
+      <g class="singing">
+        <rect class="ink" x="-13" y="4" width="26" height="11" rx="5.5" />
+        <rect class="white" x="-10" y="6" width="20" height="4" rx="2" />
+      </g>
+    </g>
   );
 };
+
+/** One of the choir's faces, without the rest of the i. */
+export const Dot = ({ index }: { index: number }) => (
+  <svg class="drawn dot" viewBox="-30 -24 60 48" aria-hidden="true">
+    <Head index={index} />
+  </svg>
+);
+
+const Singer = ({ index, up }: { index: number; up: boolean }) => (
+  <svg
+    class={up ? 'drawn singer up' : 'drawn singer'}
+    style={{
+      '--height': HEIGHTS[index % HEIGHTS.length],
+      // So that they don't all move at once.
+      '--delay': `${-((index * 1.37) % 5)}s`,
+    }}
+    viewBox="-32 -30 64 230"
+    preserveAspectRatio="xMidYMin slice"
+  >
+    <rect class="red" x="-24" y="33" width="48" height="240" />
+    <Head index={index} />
+  </svg>
+);
 
 /**
  * A crowd of i's along the bottom of the page. At each new `beat` a third of them jump, in turns; while something is

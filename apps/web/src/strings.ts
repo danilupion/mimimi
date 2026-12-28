@@ -21,6 +21,7 @@ const es = {
   home: 'Mimimi, inicio',
   loading: 'Cargando…',
   classics: 'O escucha un clásico',
+  moreClassics: 'Otros',
   left: (count: number) => `Quedan ${count} letras`,
   errors: {
     notFound: 'Aquí no hay nada que repetir.',
@@ -51,6 +52,7 @@ const en: typeof es = {
   home: 'Mimimi, home',
   loading: 'Loading…',
   classics: 'Or listen to a classic',
+  moreClassics: 'More',
   left: (count: number) => `${count} letters left`,
   errors: {
     notFound: 'There is nothing here to repeat.',
@@ -97,10 +99,61 @@ export const useStrings = (): typeof es => STRINGS[useContext(SiteLanguage)];
 export const errorIn = (strings: typeof es, code: string): string =>
   strings.errors[code] ?? strings.errors.unexpected ?? code;
 
-/** What everyone has been told. Short: each has to fit in one line of a phone, in big type. */
-export const CLASSICS: Record<Language, readonly string[]> = {
+/** Shown one after another in big type until something is typed: each has to fit in one line of a phone. */
+export const EXAMPLES: Record<Language, readonly string[]> = {
   es: ['¡Recoge tu cuarto!', 'Porque lo digo yo', 'Te lo dije', 'Tenemos que hablar'],
   en: ['Clean your room!', 'Because I said so', 'I told you so', 'We need to talk'],
+};
+
+export interface Classic {
+  who: string;
+  said: string;
+}
+
+/** What everyone has been told, and by whom. They're shown four at a time, in this order: each four, a bit of all. */
+export const CLASSICS: Record<Language, readonly Classic[]> = {
+  es: [
+    { who: 'Tu madre', said: 'Como vaya yo y lo encuentre…' },
+    { who: 'Tu ex', said: 'No eres tú, soy yo' },
+    { who: 'Tu jefa', said: 'Aquí somos como una familia' },
+    { who: 'Tu cuñado', said: 'Eso te lo hago yo por la mitad' },
+
+    { who: 'Tu padre', said: 'Cuando seas padre, comerás huevos' },
+    { who: 'Tu pareja', said: 'No me pasa nada' },
+    { who: 'Tu profe', said: 'El timbre es para mí, no para vosotros' },
+    { who: 'Tu suegra', said: 'Yo no digo nada, pero…' },
+
+    { who: 'Tu madre', said: '¿Y si tus amigos se tiran por un puente?' },
+    { who: 'Tu casero', said: 'Eso ya estaba así' },
+    { who: 'Tu hermana', said: '¡Se lo voy a decir a mamá!' },
+    { who: 'Tu jefe', said: 'Esto es para ayer' },
+
+    { who: 'Tu padre', said: '¡Esto no es un hotel!' },
+    { who: 'Tu abuela', said: 'Come más, que estás en los huesos' },
+    { who: 'Tu pareja', said: 'Haz lo que quieras' },
+    { who: 'Tu cuñado', said: 'Te lo digo yo, que de esto sé' },
+  ],
+  en: [
+    { who: 'Your mother', said: "I'm not angry, I'm just disappointed" },
+    { who: 'Your ex', said: "It's not you, it's me" },
+    { who: 'Your boss', said: "We're like a family here" },
+    { who: 'Your landlord', said: 'It was like that when you moved in' },
+
+    { who: 'Your father', said: "Money doesn't grow on trees" },
+    { who: 'Your partner', said: "I'm fine" },
+    { who: 'Your teacher', said: "The bell doesn't dismiss you, I do" },
+    { who: 'Your client', said: 'Can you make the logo bigger?' },
+
+    { who: 'Your mother', said: 'If your friends jumped off a bridge, would you?' },
+    { who: 'Your sister', said: "I'm telling on you!" },
+    { who: 'Your boss', said: 'I need this by yesterday' },
+    { who: 'Your friend', said: 'I told you so' },
+
+    { who: 'Your father', said: 'Not under my roof!' },
+    { who: 'Your grandma', said: "You're all skin and bones, eat something" },
+    { who: 'Your partner', said: 'Do whatever you want' },
+    { who: 'Your uncle', said: 'When I was your age…' },
+  ],
 };
 
 /** An example of what comes out, in the language being typed. */

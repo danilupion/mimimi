@@ -3,14 +3,15 @@ import { countSwapped, isSpeakable, lengthOf, MAX_TEXT, normalizeText } from '@m
 import { useContext, useEffect, useState } from 'preact/hooks';
 
 import { api, ApiError, type Voice } from './api';
+import { Classics } from './Classics';
 import { Example } from './Example';
 import { Face } from './Face';
 import { anyGif } from './gifs';
 import { Mimimi } from './Mimimi';
 import { navigate } from './navigate';
 import {
-  CLASSICS,
   errorIn,
+  EXAMPLES,
   LANGUAGE_NAMES,
   placeholderIn,
   SiteLanguage,
@@ -130,7 +131,7 @@ export const Home = ({ onBeat }: { onBeat: (beat: number) => void }) => {
           )}
         </div>
 
-        {clean === '' ? <Example phrases={CLASSICS[language]} /> : <Mimimi text={clean} />}
+        {clean === '' ? <Example phrases={EXAMPLES[language]} /> : <Mimimi text={clean} />}
 
         <div class="choices">
           <Choice
@@ -155,23 +156,9 @@ export const Home = ({ onBeat }: { onBeat: (beat: number) => void }) => {
         <p role="alert" class="error">
           {error && errorIn(strings, error)}
         </p>
-
-        <section class="classics">
-          <h2>{strings.classics}</h2>
-          {CLASSICS[language].map((classic) => (
-            <button
-              key={classic}
-              type="button"
-              lang={language}
-              disabled={creating}
-              onClick={() => void create(classic)}
-            >
-              {classic}
-            </button>
-          ))}
-        </section>
       </form>
-      <Face gif={gif} />
+      <Face gif={gif} framed />
+      <Classics language={language} disabled={creating} onPick={(said) => void create(said)} />
     </div>
   );
 };

@@ -117,20 +117,40 @@ test('stopped before it starts, says nothing is wrong', async ({ page, request }
   await expect(page.locator('.listen .error')).toHaveText('');
 });
 
-test('says a classic at a tap, and the choir sings along until it ends', async ({
-  page,
-  locale,
-}) => {
+test('says a classic at a tap, and the choir sings along until it ends', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.face')).toBeVisible();
   await expect(page.locator('.choir.aloud')).toHaveCount(0);
-  await page
-    .getByRole('button', { name: locale === 'es-ES' ? 'Te lo dije' : 'I told you so' })
-    .click();
+  // Any of them: they're others each time.
+  const classic = page.locator('.classics li button').first();
+  const said = await classic.locator('.what').innerText();
+  await classic.click();
   await expect(page).toHaveURL(/\/m\//u);
-  await expect(written(page)).toHaveText(locale === 'es-ES' ? 'Ti li diji' : 'I tild yii si');
+  await expect(written(page)).toHaveText(/^[^aeouáéóú]+$/iu);
+  await page.locator('.listen summary').click();
+  await expect(page.locator('.listen details p')).toHaveText(said);
   await expect(page.locator('.choir.aloud')).toHaveCount(1);
   await expect(page.locator('.choir.aloud')).toHaveCount(0);
+});
+
+test('has other classics, and gets back to the first ones', async ({ page, locale }) => {
+  await page.goto('/');
+  const classics = page.locator('.classics .what');
+  const more = page.getByRole('button', {
+    name: locale === 'es-ES' ? 'Otros' : 'More',
+    exact: true,
+  });
+  const first = await classics.allInnerTexts();
+  const seen = new Set(first);
+  for (let hand = 1; hand < 4; hand += 1) {
+    await more.click();
+    for (const said of await classics.allInnerTexts()) {
+      seen.add(said);
+    }
+  }
+  expect(seen.size).toBe(16);
+  await more.click();
+  await expect(classics).toHaveText(first);
 });
 
 test('does without the GIF if it is gone', async ({ page }) => {
