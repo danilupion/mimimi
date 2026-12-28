@@ -1,6 +1,6 @@
 {
   "name": "@mimimi/server",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Fastify: the API, the web app's files, and the speech (espeak-ng phonemes, Piper voices) in a worker thread",
   "type": "module",
