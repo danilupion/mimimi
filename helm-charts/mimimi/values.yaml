@@ -3,8 +3,8 @@
 mimimi-migrations:
   nameOverride: migrations
   image:
-    tag: '0.1.0.99d947b'
+    tag: '0.1.1.f82e4f1'
 mimimi-server:
   nameOverride: server
   image:
-    tag: '0.2.0.5a11e39'
+    tag: '0.2.1.f82e4f1'
