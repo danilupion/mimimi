@@ -1,5 +1,11 @@
 # @mimimi/web
 
+## 0.2.1
+
+### Patch Changes
+
+- 2fb4250: Dependencies bump
+
 ## 0.2.0
 
 ### Minor Changes

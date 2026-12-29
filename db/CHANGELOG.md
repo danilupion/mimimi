@@ -1,5 +1,11 @@
 # @mimimi/migrations
 
+## 0.1.1
+
+### Patch Changes
+
+- 2fb4250: Dependencies bump
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@mimimi/web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "The web app (Vite and Preact): write it, hear it, share it",
   "type": "module",

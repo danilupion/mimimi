@@ -1,5 +1,13 @@
 # @mimimi/server
 
+## 0.2.1
+
+### Patch Changes
+
+- 2fb4250: Dependencies bump
+- Updated dependencies [2fb4250]
+  - @mimimi/web@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes
