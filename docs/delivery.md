@@ -33,9 +33,12 @@ One namespace, `mimimi`, synced by Argo CD in waves:
    running pod keeps serving.
 3. **0**: the server, as `mimimi_app` (it refuses to start as the owner), and its audio volume.
 
-- **The MP3s** are on the `mimimi-server-audio` volume (`local-path`), which neither Helm nor Argo CD deletes.
+- **The MP3s** are on the `mimimi-server-audio` volume (`local-path`), which neither Helm nor Argo CD deletes. Nothing
+  enforces its size, so the server stops making recordings at `audioMaxMb`.
 - The pod runs as non-root on a read-only root filesystem.
-- With `networkPolicy.enabled`, only the public gateway's Envoy pods reach it, and it reaches only DNS and Postgres.
+- With each subchart's `networkPolicy.enabled`, only the public gateway's Envoy pods reach the server, nothing reaches
+  the migration Job, and both reach only DNS and Postgres. With both on, any other pod in the namespace is cut off.
+- PostgreSQL takes connections only from the namespaces its own policy lists, `mimimi` among them.
 - `TRUST_PROXY` is on, so the rate limits count the address the gateway adds to `X-Forwarded-For`, in memory only.
 - The host is `mimimi.danilupion.com`. The public gateway's wildcard certificate covers it, and external-dns makes its
   record from the route.
@@ -46,7 +49,7 @@ One namespace, `mimimi`, synced by Argo CD in waves:
   extra role `mimimi_app`.
 - `catalog/apps/mimimi/`: the ApplicationSet (the chart `helm-charts/mimimi` on main) and its values.
 - `clusters/danilupion-com/values/apps/mimimi.yaml`: the images' repositories, the secrets' names, `publicOrigin`, the
-  route on `gateway-public`, and the network policy.
+  route on `gateway-public`, and the network policies.
 - `clusters/danilupion-com/resources/apps/mimimi/`: the SealedSecrets and the default ServiceAccount, which pulls with
   `mimimi-harbor-pull`.
 - `clusters/danilupion-com/projects/apps.yaml` and `kustomization.yaml`: the repository, the namespace and the
@@ -75,6 +78,9 @@ Each script writes SealedSecrets into a gitops checkout, sealed for danilupion.c
 - **Changing the voices**: `apps/server/voices.json` and a changeset for `@mimimi/server` (see the README).
 - **Rotating a database password**: delete its files and seal again by hand; the provisioning hook applies the new
   password on the database's next sync.
+- **No room for new recordings** ("No room" in the logs, and a 503 for whoever makes one): what exists keeps working.
+  Raise `audioMaxMb`, or delete creations and their files (see the README) and restart the server, which counts them
+  when it starts.
 - **Logs**: `kubectl logs -n mimimi deploy/mimimi-server`.
 - **Backups**: PostgreSQL's nightly dumps include `mimimi`, and the node's nightly restic backup covers the audio
   volume. Losing the volume loses nothing for good: each recording is made again when its link is opened.

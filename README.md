@@ -43,7 +43,8 @@ pnpm start        # http://localhost:3000
 3. A [Piper](https://github.com/OHF-Voice/piper1-gpl) voice says those phonemes, on the CPU, in well under a second.
 4. The result is kept as an MP3.
 
-This all runs in a worker thread, one text at a time, so the site answers while it speaks.
+This all runs in a worker thread, one text at a time, so the site answers while it speaks. A text that would take too
+long to say is refused (`apps/server/src/speech/limits.ts`): 280 digits, read out as words, would take gigabytes.
 
 What's **written** is simpler: each vowel letter is an i, so the original can still be made out ("gusta" → "gisti").
 
@@ -79,7 +80,7 @@ To change how every voice sounds from now on (the rules in `src/speech`), also r
 - **PostgreSQL**, `app.creations`: the text, its language and voice, when it was made, and which recording it uses.
   Nothing about who made it. Anyone with a link can open it; ids are random, and pages ask not to be indexed.
 - **`AUDIO_DIR`**: the MP3s, named after what they say and how, so the same words in the same voice share one. A lost
-  file is made again when somebody opens its link.
+  file is made again when somebody opens its link. Past `AUDIO_MAX_MB` there are no new ones; the rest stay.
 - Visitors' addresses are only held in memory, to limit how much each can create. Logs have the method, the route and
   the status.
 - The GIFs come from gifcept.com (`apps/web/src/gifs.ts`), which therefore sees every visitor's address. The home page

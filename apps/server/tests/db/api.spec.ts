@@ -1,6 +1,10 @@
-import { readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { createAudioFiles } from '../../src/audio.js';
+import { MAX_SOUNDS, TooLongError } from '../../src/speech/limits.js';
 import { BusyError } from '../../src/speech/synthesizer.js';
 import { harness, voice, voicesOf } from './harness.js';
 
@@ -108,6 +112,44 @@ describe('making a creation', () => {
     expect([failed.statusCode, failed.json()]).toEqual([500, { error: 'unexpected' }]);
     const rows = await server.db.selectFrom('app.creations').select('id').execute();
     expect(rows).toEqual([]);
+  });
+});
+
+describe('the limits on new recordings', () => {
+  it('refuse a text that takes too long to say, and keep nothing', async () => {
+    server = await harness({
+      synthesizer: {
+        speak: async () => Promise.reject(new TooLongError()),
+        close: async () => {},
+      },
+    });
+    const response = await server.create({ text: '7'.repeat(280), language: 'es' });
+    expect([response.statusCode, response.json()]).toEqual([422, { error: 'tooLong' }]);
+    expect(await server.db.selectFrom('app.creations').select('id').execute()).toEqual([]);
+  });
+
+  it('are for new ones: when full, what was said before still gets links, and is said again if lost', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'mimimi-full-'));
+    const asked: Array<number | undefined> = [];
+    server = await harness({
+      files: createAudioFiles(dir, 1),
+      synthesizer: {
+        speak: async (text, _voice, maxSounds) => {
+          asked.push(maxSounds);
+          return { mp3: Buffer.from(text), durationMs: 1_000 };
+        },
+        close: async () => {},
+      },
+    });
+    const id = idOf(await server.create({ text: 'hola', language: 'es' }));
+    const refused = await server.create({ text: 'adiós', language: 'es' });
+    expect([refused.statusCode, refused.json()]).toEqual([503, { error: 'full' }]);
+    expect((await server.create({ text: 'hola', language: 'es' })).statusCode).toBe(201);
+
+    await rm(dir, { recursive: true });
+    expect((await server.app.inject(audioOf(id))).body).toBe('hola');
+    expect(asked).toEqual([MAX_SOUNDS, undefined]);
+    await rm(dir, { recursive: true });
   });
 });
 

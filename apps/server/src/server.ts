@@ -45,7 +45,7 @@ const synthesizer = createSynthesizer({
 
 const app = buildApp({
   store,
-  files: createAudioFiles(config.audioDir),
+  files: createAudioFiles(config.audioDir, config.audioMaxBytes),
   synthesizer,
   voices,
   trustProxy: config.trustProxy,

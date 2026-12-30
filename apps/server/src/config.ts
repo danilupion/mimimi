@@ -19,6 +19,8 @@ export interface ServerConfig {
   /** The built web app (apps/web/dist). */
   webRoot: string;
   audioDir: string;
+  /** No new recordings past this; the ones already made stay. */
+  audioMaxBytes: number;
   voicesDir: string;
   /** Threads each synthesis uses. */
   speechThreads: number;
@@ -86,6 +88,7 @@ export const loadConfig = (env: NodeJS.ProcessEnv): ServerConfig => {
     origin,
     webRoot: env.WEB_ROOT ? resolve(env.WEB_ROOT) : defaultWebRoot(),
     audioDir: env.AUDIO_DIR ? resolve(env.AUDIO_DIR) : localData('audio'),
+    audioMaxBytes: integer(env.AUDIO_MAX_MB, 2_000, 'AUDIO_MAX_MB', 1, 1_000_000) * 1024 * 1024,
     voicesDir: env.VOICES_DIR ? resolve(env.VOICES_DIR) : localData('voices'),
     speechThreads: integer(env.SPEECH_THREADS, 2, 'SPEECH_THREADS', 1, 64),
   };

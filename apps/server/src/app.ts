@@ -7,15 +7,16 @@ import Fastify, {
 } from 'fastify';
 import { z } from 'zod';
 
-import type { AudioFiles } from './audio.js';
 import type { Store } from './store.js';
 import type { Voices } from './voices.js';
 
+import { type AudioFiles, FullError } from './audio.js';
 import { createCreations } from './creations.js';
 import { servePages } from './pages.js';
 import { byteRange } from './range.js';
 import { createRateLimiter, visitorKey } from './rate-limit.js';
 import { API_CSP, commonHeaders, unlisted } from './security.js';
+import { TooLongError } from './speech/limits.js';
 import { BusyError, type Synthesizer } from './speech/synthesizer.js';
 import { visitorAddress } from './visitor.js';
 
@@ -49,6 +50,17 @@ class Refusal extends Error {
     super(code);
   }
 }
+
+/** The refusals that come from further in; any other error is a fault. */
+const refusalOf = (error: unknown): unknown => {
+  if (error instanceof BusyError) {
+    return new Refusal(503, 'busy', 10);
+  }
+  if (error instanceof FullError) {
+    return new Refusal(503, 'full');
+  }
+  return error instanceof TooLongError ? new Refusal(422, 'tooLong') : error;
+};
 
 const createBody = z.object({
   text: z
@@ -105,7 +117,12 @@ export const buildApp = ({
 
   // A fault never reaches the client as its message.
   app.setErrorHandler(async (error, request, reply) => {
-    const refusal = error instanceof BusyError ? new Refusal(503, 'busy', 10) : error;
+    const refusal = refusalOf(error);
+    if (error instanceof FullError) {
+      request.log.error(
+        'No room for new recordings: raise AUDIO_MAX_MB, and the volume if need be',
+      );
+    }
     if (refusal instanceof Refusal) {
       if (refusal.retryAfter !== undefined) {
         void reply.header('retry-after', String(refusal.retryAfter));
@@ -125,6 +142,14 @@ export const buildApp = ({
     request.log.error(typeof code === 'string' ? { code } : { message }, 'Request failed');
     return reply.code(500).send({ error: 'unexpected' });
   });
+
+  // Fastify's own answers with the URL, and logs it: a creation's id, or whatever someone typed.
+  app.setNotFoundHandler(async (_request, reply) =>
+    commonHeaders(reply)
+      .code(404)
+      .header('content-type', 'text/plain; charset=utf-8')
+      .send('Not found'),
+  );
 
   // Liveness only; not logged, since probes run every few seconds.
   app.get('/healthz', { logLevel: 'silent' }, async () => ({ status: 'ok' }));

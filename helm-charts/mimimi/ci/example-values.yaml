@@ -2,6 +2,9 @@
 mimimi-migrations:
   image: { repository: registry.example/mimimi/migrations, tag: 0.2.0.abc1234 }
   databaseUrlSecret: { name: mimimi-owner-db }
+  networkPolicy:
+    enabled: true
+    database: { namespace: example-postgres }
 mimimi-server:
   image: { repository: registry.example/mimimi/server, tag: 0.2.0.abc1234 }
   appDatabaseUrlSecret: { name: mimimi-app-db }

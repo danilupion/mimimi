@@ -4,9 +4,11 @@ import type { Voice } from '../voices.js';
 import type { Mp3 } from './mp3.js';
 import type { Request, Response, WorkerOptions } from './worker.js';
 
+import { TooLongError } from './limits.js';
+
 export interface Synthesizer {
-  /** Nothing when the text has nothing to say. */
-  speak: (text: string, voice: Voice) => Promise<Mp3 | undefined>;
+  /** Nothing when the text has nothing to say; a TooLongError when it's more than `maxSounds` phonemes. */
+  speak: (text: string, voice: Voice, maxSounds?: number) => Promise<Mp3 | undefined>;
   close: () => Promise<void>;
 }
 
@@ -24,6 +26,13 @@ interface Job {
   resolve: (result: Mp3 | undefined) => void;
   reject: (error: Error) => void;
 }
+
+const outcomeOf = (response: Response): Error | Mp3 | undefined => {
+  if ('tooLong' in response) {
+    return new TooLongError();
+  }
+  return 'error' in response ? new Error(response.error) : response.result;
+};
 
 /** The engine in its own thread, one text at a time. If the thread dies or hangs, the next text gets a new one. */
 export const createSynthesizer = (
@@ -46,7 +55,7 @@ export const createSynthesizer = (
     started.unref();
     started.on('message', (response: Response) => {
       if (worker === started && current?.job.request.id === response.id) {
-        settle('error' in response ? new Error(response.error) : response.result);
+        settle(outcomeOf(response));
       }
     });
     const lost = (error: Error): void => {
@@ -96,14 +105,14 @@ export const createSynthesizer = (
   worker = start();
 
   return {
-    speak: async (text, voice) =>
+    speak: async (text, voice, maxSounds) =>
       new Promise((resolve, reject) => {
         if (waiting.length >= maxWaiting) {
           reject(new BusyError());
           return;
         }
         nextId += 1;
-        waiting.push({ request: { id: nextId, text, voice }, resolve, reject });
+        waiting.push({ request: { id: nextId, text, voice, maxSounds }, resolve, reject });
         next();
       }),
     close: async () => {

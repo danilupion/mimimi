@@ -27,6 +27,9 @@ export const loadPiper = async (dir: string, model: string, threads: number): Pr
   const session = await InferenceSession.create(path, {
     intraOpNumThreads: threads,
     interOpNumThreads: 1,
+    // Both keep the memory of the longest text ever said, for each model: hundreds of megabytes, for no speed.
+    enableCpuMemArena: false,
+    enableMemPattern: false,
   });
   const ids = config.phoneme_id_map;
   const id = (symbol: string): number[] => ids[symbol] ?? [];

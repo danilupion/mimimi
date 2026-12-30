@@ -27,3 +27,11 @@ securityContext:
   readOnlyRootFilesystem: true
   capabilities:
     drop: [ALL]
+
+# Off by default; gitops turns it on. On: nothing reaches the Job, and it reaches only DNS and the database.
+networkPolicy:
+  enabled: false
+  # The database's namespace and port.
+  database:
+    namespace: ''
+    port: 5432

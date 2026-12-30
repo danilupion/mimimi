@@ -2,10 +2,12 @@ import type { Language } from '@mimimi/domain/languages';
 
 import { createHash, randomInt } from 'node:crypto';
 
-import type { AudioFiles } from './audio.js';
 import type { Synthesizer } from './speech/synthesizer.js';
 import type { Creation, Store } from './store.js';
 import type { Voice, Voices } from './voices.js';
+
+import { type AudioFiles, FullError } from './audio.js';
+import { MAX_SOUNDS } from './speech/limits.js';
 
 /**
  * Raise it when the same text and voice should sound different from now on (a change in src/speech). New creations
@@ -29,7 +31,10 @@ const audioKeyOf = (text: string, voice: Voice): string =>
     .digest('hex');
 
 export interface Creations {
-  /** Nothing when the text has nothing to say. */
+  /**
+   * Nothing when the text has nothing to say. A TooLongError when it would take too long to say, and a FullError when
+   * there's no room for another recording.
+   */
   create: (text: string, voice: Voice) => Promise<Creation | undefined>;
   find: (id: string) => Promise<Creation | undefined>;
   audio: (creation: Creation) => Promise<Buffer>;
@@ -63,13 +68,21 @@ export const createCreations = ({
     }
   };
 
-  /** Says it and keeps the file; its duration. */
-  const record = async (text: string, voice: Voice, key: string) => {
-    const spoken = await synthesizer.speak(text, voice);
+  /** Says it and keeps the file. */
+  const record = async (text: string, voice: Voice, key: string, maxSounds?: number) => {
+    const spoken = await synthesizer.speak(text, voice, maxSounds);
     if (spoken) {
       await files.write(key, spoken.mp3);
     }
     return spoken;
+  };
+
+  /** The limits are for new recordings only: a creation is permanent, so a lost one is always said again. */
+  const recordNew = async (text: string, voice: Voice, key: string) => {
+    if (await files.full()) {
+      throw new FullError();
+    }
+    return record(text, voice, key, MAX_SOUNDS);
   };
 
   const voiceOf = (language: Language, id: string): Voice => {
@@ -86,7 +99,8 @@ export const createCreations = ({
       return inTurn(audioKey, async () => {
         // Said before in this voice: a new link to the same file (which `audio` makes again if it's lost).
         const durationMs =
-          (await store.durationOf(audioKey)) ?? (await record(text, voice, audioKey))?.durationMs;
+          (await store.durationOf(audioKey)) ??
+          (await recordNew(text, voice, audioKey))?.durationMs;
         if (durationMs === undefined) {
           return undefined;
         }

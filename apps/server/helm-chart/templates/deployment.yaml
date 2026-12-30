@@ -51,6 +51,8 @@ spec:
               value: {{ required "publicOrigin is required" .Values.publicOrigin | quote }}
             - name: SPEECH_THREADS
               value: {{ .Values.speechThreads | quote }}
+            - name: AUDIO_MAX_MB
+              value: {{ .Values.audioMaxMb | int | quote }}
             # Behind the gateway: rate limits count the address it adds to X-Forwarded-For (memory only).
             - name: TRUST_PROXY
               value: 'true'

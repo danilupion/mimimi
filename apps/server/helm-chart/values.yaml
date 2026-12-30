@@ -15,6 +15,10 @@ publicOrigin: ''
 # Threads each synthesis uses. One text is spoken at a time.
 speechThreads: 2
 
+# No new recordings once the MP3s take this much: nothing else enforces the volume's size (see persistence). The
+# creations already made go on as they were. A little under persistence.size.
+audioMaxMb: 2000
+
 # mimimi_app's connection string (APP_DATABASE_URL), sealed in gitops: the server's role, which owns nothing. Never the
 # owner's (the migration Job's).
 appDatabaseUrlSecret:

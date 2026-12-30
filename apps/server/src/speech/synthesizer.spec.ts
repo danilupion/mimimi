@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { Voice } from '../voices.js';
 
+import { TooLongError } from './limits.js';
 import { BusyError, createSynthesizer, type Synthesizer } from './synthesizer.js';
 
 const VOICE: Voice = {
@@ -42,6 +43,12 @@ describe('the synthesizer', () => {
     const good = say('hola');
     await expect(bad).rejects.toThrow(error);
     expect(await good).toBe('hola');
+  });
+
+  it('tells a text that takes too long to say from a failure', async () => {
+    start();
+    await expect(say('long')).rejects.toBeInstanceOf(TooLongError);
+    expect(await say('hola')).toBe('hola');
   });
 
   it('refuses more than it can queue', async () => {

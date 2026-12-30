@@ -7,6 +7,8 @@ parentPort.on('message', ({ id, text }) => {
   }
   if (text === 'fail') {
     parentPort.postMessage({ id, error: 'failed' });
+  } else if (text === 'long') {
+    parentPort.postMessage({ id, tooLong: true });
   } else if (text !== 'hang') {
     parentPort.postMessage({ id, result: { mp3: Buffer.from(text), durationMs: 1 } });
   }
