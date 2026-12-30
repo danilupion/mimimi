@@ -1,5 +1,11 @@
 # @mimimi/migrations
 
+## 0.1.2
+
+### Patch Changes
+
+- c025064: The migration Job can have a network policy: it reaches only DNS and the database
+
 ## 0.1.1
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @mimimi/server
 
+## 0.2.2
+
+### Patch Changes
+
+- c025064: Texts that would take too long to say (hundreds of digits or Chinese characters) are refused instead of using up the
+  server's memory, new recordings stop at a set total size, speaking takes less memory, and the URL of a request for
+  something that isn't there no longer reaches the logs
+- Updated dependencies [c025064]
+  - @mimimi/web@0.2.2
+
 ## 0.2.1
 
 ### Patch Changes
