@@ -1,6 +1,6 @@
 {
   "name": "@mimimi/domain",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Pure, isomorphic logic: the written mimimi, the languages and the limits both sides check",
   "type": "module",

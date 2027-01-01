@@ -1,5 +1,11 @@
 # @mimimi/web
 
+## 0.2.3
+
+### Patch Changes
+
+- ddaedb3: Dependencies bump
+
 ## 0.2.2
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @mimimi/domain
 
+## 0.1.1
+
+### Patch Changes
+
+- ddaedb3: Dependencies bump
+
 ## 0.1.0
 
 ### Minor Changes

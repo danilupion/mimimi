@@ -1,5 +1,14 @@
 # @mimimi/server
 
+## 0.2.3
+
+### Patch Changes
+
+- ddaedb3: Dependencies bump
+- Updated dependencies [ddaedb3]
+  - @mimimi/domain@0.1.1
+  - @mimimi/web@0.2.3
+
 ## 0.2.2
 
 ### Patch Changes
