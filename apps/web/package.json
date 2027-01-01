@@ -16,12 +16,12 @@
     "lint:fix": "oxlint --type-aware --fix --max-warnings 0 ."
   },
   "devDependencies": {
-    "@fontsource-variable/bricolage-grotesque": "6.0.0",
+    "@fontsource-variable/bricolage-grotesque": "6.0.2",
     "@mimimi/domain": "workspace:*",
     "@slango.configs/lint-staged": "2.0.11",
     "@slango.configs/oxlint": "0.1.16",
     "@slango.configs/typescript": "3.0.1",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
     "preact": "11.3.0",
     "typescript": "7.1.2",
